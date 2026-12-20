@@ -1,0 +1,6 @@
+.env
+node_modules/
+lifelink.db
+*.db-shm
+*.db-wal
+make-admin.js

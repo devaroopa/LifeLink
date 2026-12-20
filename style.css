@@ -1,0 +1,1421 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f8fafc;
+    color: #172033;
+}
+
+/* Navigation */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background: white;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #e63946;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #334155;
+    font-weight: 600;
+}
+
+nav a:hover {
+    color: #e63946;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.login-btn {
+    background: #e63946;
+    color: white;
+    padding: 11px 25px;
+}
+
+/* Hero */
+
+.hero {
+    min-height: 570px;
+    padding: 80px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+    background: linear-gradient(120deg, #fff1f2, #eff6ff);
+}
+
+.hero-content {
+    max-width: 580px;
+}
+
+.tag {
+    display: inline-block;
+    background: #ffe0e3;
+    color: #d62839;
+    padding: 10px 18px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 6vw, 65px);
+    line-height: 1.15;
+    margin-bottom: 22px;
+}
+
+.hero h1 span {
+    color: #e63946;
+}
+
+.hero-content p {
+    color: #64748b;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.primary-btn {
+    background: #e63946;
+    color: white;
+    padding: 15px 25px;
+}
+
+.secondary-btn {
+    background: white;
+    color: #e63946;
+    border: 1px solid #e63946;
+    padding: 15px 25px;
+}
+
+.primary-btn:hover,
+.login-btn:hover {
+    background: #c92b38;
+}
+
+.secondary-btn:hover {
+    background: #fff1f2;
+}
+
+/* Hero Image Card */
+
+.hero-image {
+    background: white;
+    width: 330px;
+    min-height: 300px;
+    border-radius: 25px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    text-align: center;
+}
+
+.heart {
+    font-size: 90px;
+    margin-bottom: 20px;
+}
+
+.hero-image h2 {
+    color: #e63946;
+    margin-bottom: 10px;
+}
+
+/* Services */
+
+.services {
+    padding: 85px 8%;
+    text-align: center;
+}
+
+.services h2,
+.about h2 {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.section-description {
+    color: #64748b;
+    margin-bottom: 45px;
+}
+
+.service-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.service-card {
+    background: white;
+    padding: 30px 20px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    transition: 0.3s;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.09);
+}
+
+.service-icon {
+    font-size: 45px;
+    margin-bottom: 20px;
+}
+
+.service-card h3 {
+    margin-bottom: 12px;
+}
+
+.service-card p {
+    color: #64748b;
+    line-height: 1.6;
+}
+
+/* About */
+
+.about {
+    background: #fff1f2;
+    text-align: center;
+    padding: 75px 15%;
+}
+
+.about p {
+    color: #64748b;
+    line-height: 1.9;
+    font-size: 17px;
+}
+
+/* Footer */
+
+footer {
+    background: #172033;
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+    line-height: 2;
+}
+
+/* Responsive Design */
+
+@media (max-width: 900px) {
+    .service-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 600px) {
+    .navbar {
+        padding: 15px 5%;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    nav {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        gap: 20px;
+    }
+
+    .service-container {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 60px 6%;
+    }
+
+    .hero-image {
+        width: 100%;
+    }
+
+    .services h2,
+    .about h2 {
+        font-size: 28px;
+    }
+}
+/* HELP REQUEST FORM */
+
+.help-section {
+    padding: 80px 8%;
+    background: #f1f5f9;
+    text-align: center;
+}
+
+.help-section h2 {
+    font-size: 35px;
+    color: #172033;
+    margin-bottom: 12px;
+}
+
+.help-section > p {
+    color: #64748b;
+    margin-bottom: 30px;
+}
+
+#helpForm {
+    max-width: 600px;
+    margin: auto;
+    padding: 35px;
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.07);
+    text-align: left;
+}
+
+#helpForm label {
+    display: block;
+    margin: 18px 0 8px;
+    font-weight: 600;
+    color: #334155;
+}
+
+#helpForm input,
+#helpForm select,
+#helpForm textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+}
+
+#helpForm textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+#helpForm input:focus,
+#helpForm select:focus,
+#helpForm textarea:focus {
+    border-color: #e63946;
+    box-shadow: 0 0 0 3px rgba(230,57,70,0.1);
+}
+
+#helpForm button {
+    width: 100%;
+    margin-top: 25px;
+}
+
+#formMessage {
+    margin-top: 15px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.safety-note {
+    max-width: 600px;
+    margin: 25px auto 0;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.7;
+}
+/* Help Requests Dashboard */
+
+.dashboard-stats {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.dashboard-section h2 {
+    font-size: 30px;
+    color: #172554;
+    margin-bottom: 10px;
+}
+
+.dashboard-section > p {
+    color: #64748b;
+    margin-bottom: 30px;
+}
+
+.dashboard-stats {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: white;
+    padding: 25px 50px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    min-width: 180px;
+}
+
+.stat-card h3 {
+    font-size: 36px;
+    color: #2563eb;
+    margin-bottom: 8px;
+}
+
+.stat-card p {
+    color: #64748b;
+    font-weight: 600;
+}
+
+#requestsList {
+    max-width: 900px;
+    margin: auto;
+    text-align: left;
+}
+/* Individual Request Cards */
+
+.request-card {
+    background: #ffffff;
+    padding: 22px;
+    margin-bottom: 18px;
+    border-radius: 12px;
+    border-left: 5px solid #2563eb;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07);
+    transition: transform 0.2s ease;
+}
+
+.request-card:hover {
+    transform: translateY(-3px);
+}
+
+.request-card h3 {
+    color: #1e40af;
+    margin-bottom: 14px;
+    font-size: 20px;
+}
+
+.request-card p {
+    color: #475569;
+    margin: 9px 0;
+    line-height: 1.5;
+}
+
+.request-card strong {
+    color: #1e293b;
+}
+/* Request Status Badge */
+
+.status-badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 20px;
+    background: #fef3c7;
+    color: #92400e;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.status-pending {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.status-completed {
+    background: #dcfce7;
+    color: #166534;
+}
+/* Dashboard Refresh Button */
+
+.refresh-btn {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 25px;
+    transition: background 0.3s ease;
+}
+
+.refresh-btn:hover {
+    background: #1d4ed8;
+}
+/* Dashboard Filter */
+
+.filter-section {
+    margin: 10px auto 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.filter-section label {
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.filter-section select {
+    padding: 11px 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: white;
+    color: #1e293b;
+    font-size: 14px;
+    cursor: pointer;
+}
+@media (max-width: 600px) {
+    .dashboard-stats {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .stat-card {
+        width: 100%;
+        max-width: 300px;
+        box-sizing: border-box;
+    }
+}
+.delete-btn {
+    background: #dc2626;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 12px;
+    transition: background 0.3s ease;
+}
+
+.delete-btn:hover {
+    background: #991b1b;
+}
+/* Volunteer Registration Design */
+
+.volunteer-section {
+    padding: 60px 8%;
+    background: #f8fafc;
+    text-align: center;
+}
+
+.volunteer-section h2 {
+    font-size: 30px;
+    color: #172554;
+    margin-bottom: 12px;
+}
+
+.volunteer-section > p {
+    color: #64748b;
+    margin-bottom: 30px;
+}
+
+#volunteerForm {
+    max-width: 550px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+}
+
+#volunteerForm input,
+#volunteerForm textarea,
+#volunteerForm select {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-size: 15px;
+}
+
+#volunteerForm textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+#volunteerForm button {
+    width: 100%;
+    padding: 14px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#volunteerForm button:hover {
+    background: #1d4ed8;
+}
+/* Volunteer Dashboard */
+
+.volunteer-dashboard {
+    padding: 60px 8%;
+    background: #eef4ff;
+    text-align: center;
+}
+
+.volunteer-dashboard h2 {
+    font-size: 30px;
+    color: #172554;
+    margin-bottom: 10px;
+}
+
+.volunteer-dashboard > p {
+    color: #64748b;
+    margin-bottom: 30px;
+}
+
+.volunteer-stats {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.volunteer-stat-card {
+    background: white;
+    padding: 25px 40px;
+    border-radius: 12px;
+    min-width: 180px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.volunteer-stat-card h3 {
+    font-size: 36px;
+    color: #2563eb;
+    margin-bottom: 8px;
+}
+
+.volunteer-stat-card p {
+    color: #64748b;
+    font-weight: 600;
+}
+/* Volunteer Refresh Button */
+
+.volunteer-dashboard .refresh-btn {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 25px;
+}
+
+.volunteer-dashboard .refresh-btn:hover {
+    background: #1d4ed8;
+}
+/* Login Section */
+
+.login-section {
+    padding: 60px 8%;
+    background: #f1f5f9;
+    text-align: center;
+}
+
+.login-section h2 {
+    color: #172554;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.login-section > p {
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+#loginForm {
+    max-width: 450px;
+    margin: auto;
+    padding: 30px;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+}
+
+#loginForm input {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+#loginForm button {
+    width: 100%;
+    padding: 14px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+/* Registration Section */
+
+.register-section {
+    padding: 60px 8%;
+    background: #eaf1ff;
+    text-align: center;
+}
+
+.register-section h2 {
+    color: #172554;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.register-section > p {
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+#registerForm {
+    max-width: 450px;
+    margin: auto;
+    padding: 30px;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+}
+
+#registerForm input {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+#registerForm button {
+    width: 100%;
+    padding: 14px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+/* User Profile Section */
+.profile-section {
+    padding: 60px 8%;
+    background: #f1f5f9;
+    text-align: center;
+}
+
+.profile-section h2 {
+    color: #172554;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.profile-section > p {
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+.profile-card {
+    max-width: 500px;
+    margin: auto;
+    padding: 30px;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+    text-align: left;
+}
+
+.profile-card h3 {
+    color: #2563eb;
+    margin-bottom: 20px;
+}
+
+.profile-card p {
+    color: #334155;
+    margin: 15px 0;
+    overflow-wrap: anywhere;
+}
+/* Change Password Section */
+.change-password-section {
+    padding: 60px 8%;
+    background: #f8fafc;
+    text-align: center;
+}
+
+.change-password-section h2 {
+    color: #172554;
+    font-size: 30px;
+    margin-bottom: 25px;
+}
+
+#changePasswordForm {
+    max-width: 450px;
+    margin: auto;
+    padding: 30px;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+}
+
+#changePasswordForm input {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+#changePasswordForm button {
+    width: 100%;
+    padding: 13px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+/* Forgot Password Section */
+.forgot-password-section {
+    padding: 60px 8%;
+    background: #f1f5f9;
+    text-align: center;
+}
+
+.forgot-password-section h2 {
+    color: #172554;
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.forgot-password-section p {
+    color: #64748b;
+    margin-bottom: 20px;
+}
+
+#forgotPasswordForm {
+    max-width: 450px;
+    margin: auto;
+    padding: 30px;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+}
+
+#forgotPasswordForm input {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+#forgotPasswordForm button {
+    width: 100%;
+    padding: 13px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+/* Emergency Contact Section */
+.emergency-contact-section {
+    padding: 60px 8%;
+    background: #f1f5f9;
+    text-align: center;
+}
+
+.emergency-contact-section h2 {
+    color: #172554;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.emergency-contact-section > p {
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+#emergencyContactForm {
+    max-width: 450px;
+    margin: auto;
+    padding: 30px;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+}
+
+#emergencyContactForm input {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+#emergencyContactForm button {
+    width: 100%;
+    padding: 13px;
+    background: #dc2626;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.emergency-contact-list {
+    max-width: 700px;
+    margin: 35px auto 0;
+}
+
+.emergency-contact-list h3 {
+    color: #172554;
+    margin-bottom: 20px;
+}
+
+.emergency-contact-card {
+    background: white;
+    padding: 20px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    text-align: left;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+}
+
+.emergency-contact-card p {
+    margin: 8px 0;
+    color: #334155;
+}
+
+.contact-delete-btn {
+    background: #dc2626;
+    color: white;
+    border: none;
+    padding: 9px 15px;
+    border-radius: 7px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+/* Edit Emergency Contact Button */
+.contact-edit-btn {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 9px 15px;
+    border-radius: 7px;
+    cursor: pointer;
+    margin-top: 10px;
+    margin-right: 8px;
+}
+
+.contact-edit-btn:hover {
+    background: #1d4ed8;
+}
+/* Emergency SOS Section */
+.sos-section {
+    padding: 60px 8%;
+    background: #fff1f2;
+    text-align: center;
+}
+
+.sos-section h2 {
+    color: #b91c1c;
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.sos-section p {
+    color: #475569;
+    margin-bottom: 25px;
+}
+
+#sosButton {
+    background: #dc2626;
+    color: white;
+    border: none;
+    padding: 18px 35px;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(220, 38, 38, 0.25);
+}
+
+#sosButton:hover {
+    background: #991b1b;
+}
+
+#sosMessage {
+    margin-top: 20px;
+    font-weight: 600;
+}
+
+#sosLocation {
+    margin-top: 15px;
+    color: #334155;
+}
+/* SMS Consent Checkbox */
+.consent-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    text-align: left;
+    color: #334155;
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 15px 0;
+}
+
+.consent-option input {
+    width: auto !important;
+    margin: 3px 0 0;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+/* Admin Dashboard Design */
+.admin-dashboard-section {
+    padding: 60px 8%;
+    background: #eff6ff;
+    text-align: center;
+}
+
+.admin-dashboard-section h2 {
+    color: #172554;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.admin-dashboard-section > p {
+    color: #64748b;
+    margin-bottom: 30px;
+}
+
+.admin-stats-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.admin-stat-card {
+    background: white;
+    padding: 28px 20px;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    border-top: 4px solid #2563eb;
+}
+
+.admin-stat-card h3 {
+    color: #475569;
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+.admin-stat-card p {
+    color: #1d4ed8;
+    font-size: 32px;
+    font-weight: bold;
+    margin: 0;
+}
+/* Admin Help Requests Section */
+.admin-requests-section {
+    max-width: 1100px;
+    margin: 40px auto 0;
+    text-align: left;
+}
+
+.admin-requests-section h3 {
+    color: #172554;
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.admin-request-card {
+    background: white;
+    padding: 22px;
+    margin-bottom: 18px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+    border-left: 5px solid #2563eb;
+}
+
+.admin-request-card p {
+    color: #334155;
+    margin: 9px 0;
+    line-height: 1.5;
+}
+
+.admin-request-card strong {
+    color: #172554;
+}
+
+@media (max-width: 600px) {
+    .admin-request-card {
+        padding: 16px;
+    }
+}
+
+/* Admin Users Section */
+.admin-users-section {
+    max-width: 1100px;
+    margin: 40px auto 0;
+    text-align: left;
+}
+
+.admin-users-section h3 {
+    color: #172554;
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.admin-user-card {
+    background: white;
+    padding: 22px;
+    margin-bottom: 18px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+    border-left: 5px solid #16a34a;
+}
+
+.admin-user-card p {
+    color: #334155;
+    margin: 9px 0;
+    line-height: 1.5;
+}
+
+.admin-user-card strong {
+    color: #172554;
+}
+/* Admin Volunteers Section */
+.admin-volunteers-section {
+    max-width: 1100px;
+    margin: 40px auto 0;
+    text-align: left;
+}
+
+.admin-volunteers-section h3 {
+    color: #172554;
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.admin-volunteer-card {
+    background: white;
+    padding: 22px;
+    margin-bottom: 18px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+    border-left: 5px solid #9333ea;
+}
+
+.admin-volunteer-card p {
+    color: #334155;
+    margin: 9px 0;
+    line-height: 1.5;
+}
+
+.admin-volunteer-card strong {
+    color: #172554;
+}
+/* Admin Volunteer Search */
+#adminVolunteerSearch {
+    width: 100%;
+    max-width: 450px;
+    padding: 13px 16px;
+    margin-bottom: 25px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+#adminVolunteerSearch:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+/* Admin Volunteer Action Buttons */
+.admin-volunteer-card .contact-edit-btn {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+    margin: 12px 8px 0 0;
+}
+
+.admin-volunteer-card .contact-delete-btn {
+    background: #dc2626;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+    margin-top: 12px;
+}
+
+.admin-volunteer-card button:hover {
+    opacity: 0.85;
+}
+
+/* LifeLink Sidebar Dashboard */
+
+.dashboard-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 250px;
+    min-width: 250px;
+    background: #172033;
+    color: white;
+    padding: 25px 15px;
+    min-height: 100vh;
+}
+
+.sidebar .logo {
+    color: white;
+    font-size: 25px;
+    margin-bottom: 35px;
+    padding-left: 12px;
+}
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sidebar-menu button {
+    width: 100%;
+    text-align: left;
+    padding: 13px 15px;
+    background: transparent;
+    color: #cbd5e1;
+    font-size: 15px;
+}
+
+.sidebar-menu button:hover,
+.sidebar-menu button.active {
+    background: #e63946;
+    color: white;
+}
+
+.dashboard-main {
+    flex: 1;
+    min-width: 0;
+    padding: 30px;
+    background: #f8fafc;
+}
+
+.dashboard-main > section {
+    margin-bottom: 25px;
+}
+
+@media (max-width: 768px) {
+    .dashboard-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: 0;
+        min-height: auto;
+    }
+
+    .sidebar-menu {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .sidebar-menu button {
+        width: auto;
+    }
+
+    .dashboard-main {
+        padding: 18px;
+    }
+}
+
+/* Sidebar Section Navigation */
+
+.dashboard-main > section {
+    display: none;
+    padding: 35px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+    margin-bottom: 25px;
+}
+
+.dashboard-main > section.active-section {
+    display: block;
+}
+
+.dashboard-main > footer {
+    display: block;
+}
+
+.sidebar-menu button {
+    transition: 0.3s ease;
+}
+
+/* Professional Sidebar Active Menu */
+
+.sidebar-menu button {
+    border: 1px solid transparent;
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 14px;
+    text-align: left;
+    transition: all 0.25s ease;
+}
+
+.sidebar-menu button:hover {
+    background: #334155;
+    color: white;
+    transform: translateX(4px);
+}
+
+.sidebar-menu button.active {
+    background: #e63946;
+    color: white;
+    box-shadow: 0 4px 12px rgba(230, 57, 70, 0.25);
+}
+
+.sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+.dashboard-main {
+    min-height: 100vh;
+}
+
+/* Dashboard Header */
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+    padding: 22px 25px;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+}
+
+.dashboard-header h2 {
+    color: #172033;
+    margin-bottom: 6px;
+}
+
+.dashboard-header p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.dashboard-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #15803d;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.status-dot {
+    width: 9px;
+    height: 9px;
+    background: #22c55e;
+    border-radius: 50%;
+}
+/* Mobile Sidebar Fix */
+
+@media (max-width: 768px) {
+
+    .sidebar {
+        position: relative;
+        top: auto;
+        height: auto;
+        min-height: auto;
+        overflow: visible;
+        width: 100%;
+    }
+
+    .dashboard-layout {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .dashboard-main {
+        width: 100%;
+        min-height: auto;
+        padding: 18px;
+    }
+
+}

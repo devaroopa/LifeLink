@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LifeLink | Smart Emergency Assistance</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    
+<!-- Sidebar Navigation -->
+<div class="dashboard-layout">
+
+    <aside class="sidebar">
+
+        <div class="logo">❤️ LifeLink</div>
+
+        <nav class="sidebar-menu">
+
+            <button onclick="showSection('home')">🏠 Home</button>
+            <button onclick="showSection('dashboard')">📊 Help Requests</button>
+            <button onclick="showSection('request-help')">📝 Request Help</button>
+            <button onclick="showSection('emergency-sos')">🚨 Emergency SOS</button>
+            <button onclick="showSection('profile')">👤 My Profile</button>
+            <button onclick="showSection('emergency-contacts')">📞 Emergency Contacts</button>
+            <button onclick="showSection('volunteer')">🤝 Become Volunteer</button>
+            <button onclick="showSection('volunteer-dashboard')">📈 Volunteer Dashboard</button>
+            <button onclick="showSection('change-password')">🔐 Change Password</button>
+            <button onclick="showSection('services')">❤️ Services</button>
+            <button onclick="showSection('about')">ℹ️ About</button>
+            <button id="loginBtn" onclick="showSection('login')">🔑 Login</button>
+            <button onclick="showSection('register')">📝 Register</button>
+            <button onclick="showSection('forgot-password')">🔄 Forgot Password</button>
+
+            <button id="adminMenuBtn" onclick="showSection('admin-dashboard')" style="display:none;">
+                🛡️ Admin Dashboard
+            </button>
+
+            <button id="logoutBtn" onclick="logoutUser()">🚪 Logout</button>
+
+        </nav>
+
+    </aside>
+
+    <main class="dashboard-main">
+
+<!-- Dashboard Top Header -->
+<div class="dashboard-header">
+
+    <div>
+        <h2>Welcome to LifeLink ❤️</h2>
+        <p>Your Community Assistance Dashboard</p>
+    </div>
+
+    <div class="dashboard-status">
+        <span class="status-dot"></span>
+        System Active
+    </div>
+
+</div>
+
+
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <span class="tag">Together We Can Save Lives</span>
+
+            <h1>
+                Help Someone.<br>
+                <span>Save A Life.</span>
+            </h1>
+
+            <p>
+                LifeLink connects people who need emergency
+                assistance with volunteers who are ready to help.
+            </p>
+
+            <div class="hero-buttons">
+                <button class="primary-btn" onclick="showHelp()">
+                    Request Help
+                </button>
+
+                <button class="secondary-btn" onclick="showVolunteer()">
+                    Become a Volunteer
+                </button>
+            </div>
+
+        </div>
+
+        <div class="hero-image">
+            <div class="heart">❤️</div>
+            <h2>Humanity First</h2>
+            <p>Every Helping Hand Matters</p>
+        </div>
+
+    </section>
+
+<!-- Help Request Form -->
+
+<section class="help-section" id="request-help">
+
+    <h2>Request Assistance</h2>
+
+    <p>Tell us what kind of community support you need.</p>
+
+    <form id="helpForm">
+
+        <label for="helpType">Type of Help</label>
+
+        <select id="helpType" required>
+            <option value="">Select Help Type</option>
+            <option value="Emergency Assistance">Emergency Assistance</option>
+            <option value="Blood Donation">Blood Donation</option>
+            <option value="Food Support">Food Support</option>
+            <option value="Shelter Support">Shelter Support</option>
+        </select>
+
+        <label for="description">Describe Your Need</label>
+
+        <textarea
+            id="description"
+            placeholder="Explain what help you need..."
+            required
+            minlength="5"
+            maxlength="1000"
+        ></textarea>
+
+        <label for="location">Your Location</label>
+
+        <input
+            type="text"
+            id="location"
+            placeholder="Enter your city or area"
+            required
+            maxlength="150"
+        >
+
+        <button type="submit" class="primary-btn">
+            Submit Help Request
+        </button>
+
+        <p id="formMessage" role="status"></p>
+
+    </form>
+
+    <p class="safety-note">
+        LifeLink is a community support platform and is not a
+        replacement for emergency services. For immediate
+        emergencies in India, call 112.
+    </p>
+
+</section>
+
+<!-- Help Requests Dashboard -->
+<section class="dashboard-section" id="dashboard">
+    <h2>Help Requests Dashboard</h2>
+    <p>View all community help requests.</p>
+    <button onclick="loadDashboard()" class="refresh-btn">
+    🔄 Refresh Requests
+</button>
+<div class="filter-section">
+    <label for="helpFilter">Filter by Help Type:</label>
+
+    <select id="helpFilter" onchange="loadDashboard()">
+        <option value="All">All Requests</option>
+        <option value="Emergency Assistance">Emergency Assistance</option>
+        <option value="Blood Donation">Blood Donation</option>
+        <option value="Food Support">Food Support</option>
+        <option value="Shelter Support">Shelter Support</option>
+    </select>
+</div>
+
+    <div class="dashboard-stats">
+
+    <div class="stat-card">
+        <h3 id="totalRequests">0</h3>
+        <p>Total Requests</p>
+    </div>
+
+    <div class="stat-card">
+        <h3 id="emergencyRequests">0</h3>
+        <p>Emergency Requests</p>
+    </div>
+
+    <div class="stat-card">
+        <h3 id="bloodRequests">0</h3>
+        <p>Blood Donation</p>
+    </div>
+
+    <div class="stat-card">
+        <h3 id="foodRequests">0</h3>
+        <p>Food Support</p>
+    </div>
+
+</div>
+
+    <div id="requestsList">
+        Loading requests...
+    </div>
+</section>
+
+<!-- Admin Dashboard Section -->
+<section class="admin-dashboard-section" id="admin-dashboard" style="display: none;">
+
+    <h2>LifeLink Admin Dashboard</h2>
+    <p>Welcome, <span id="adminName">Admin</span>!</p>
+    <p>Monitor and manage the LifeLink platform.</p>
+
+    <div class="admin-stats-container">
+
+        <div class="admin-stat-card">
+            <h3>Total Users</h3>
+            <p id="adminTotalUsers">0</p>
+        </div>
+
+        <div class="admin-stat-card">
+            <h3>Total Requests</h3>
+            <p id="adminTotalRequests">0</p>
+        </div>
+
+        <div class="admin-stat-card">
+            <h3>Pending Requests</h3>
+            <p id="adminPendingRequests">0</p>
+        </div>
+
+        <div class="admin-stat-card">
+            <h3>Completed Requests</h3>
+            <p id="adminCompletedRequests">0</p>
+        </div>
+
+        <div class="admin-stat-card">
+            <h3>Total Volunteers</h3>
+            <p id="adminTotalVolunteers">0</p>
+        </div>
+
+    </div>
+
+    <p id="adminDashboardMessage" role="status"></p>
+    <!-- Admin Help Requests Section -->
+<div class="admin-requests-section">
+    <h3>All Help Requests</h3>
+    <input
+    type="text"
+    id="adminRequestSearch"
+    placeholder="Search requests by type, location or status"
+>
+    <div id="adminRequestsList">
+        Loading help requests...
+    </div>
+</div>
+
+<!-- Admin Users Section -->
+<div class="admin-users-section">
+    <h3>Registered Users</h3>
+    <div id="adminUsersList">
+        Loading users...
+    </div>
+</div>
+
+<!-- Admin Volunteers Section -->
+<div class="admin-volunteers-section">
+
+    <h3>Registered Volunteers</h3>
+
+    <input type="text" id="adminVolunteerSearch" placeholder="Search volunteers by name or email">
+
+    <div id="adminVolunteersList">
+        Loading volunteers...
+    </div>
+
+</div>
+
+</section>
+
+<!-- Volunteer Registration -->
+<section class="volunteer-section" id="volunteer">
+    <h2>Become a Volunteer</h2>
+    <p>Join LifeLink and help people in need.</p>
+
+    <form id="volunteerForm">
+
+        <input
+            type="text"
+            id="volunteerName"
+            placeholder="Enter your full name"
+            required
+        >
+
+        <input
+            type="email"
+            id="volunteerEmail"
+            placeholder="Enter your email"
+            required
+        >
+
+        <input
+            type="tel"
+            id="volunteerPhone"
+            placeholder="Enter your phone number"
+            required
+        >
+
+        <textarea
+            id="volunteerSkills"
+            placeholder="Enter your skills"
+            required
+        ></textarea>
+
+        <select id="volunteerAvailability" required>
+            <option value="">Select Availability</option>
+            <option value="Available">Available</option>
+            <option value="Not Available">Not Available</option>
+        </select>
+
+        <button type="submit">Register as Volunteer</button>
+
+        <p id="volunteerMessage" role="status"></p>
+
+    </form>
+</section>
+
+<!-- Volunteer Dashboard -->
+<section class="volunteer-dashboard" id="volunteer-dashboard">
+    <h2>Volunteer Dashboard</h2>
+    <button onclick="loadVolunteerStats()" class="refresh-btn">
+    🔄 Refresh Volunteer Stats
+</button>
+    <p>Community Volunteer Overview</p>
+
+    <div class="volunteer-stats">
+        <div class="volunteer-stat-card">
+            <h3 id="totalVolunteers">0</h3>
+            <p>Total Volunteers</p>
+        </div>
+
+        <div class="volunteer-stat-card">
+            <h3 id="availableVolunteers">0</h3>
+            <p>Available Volunteers</p>
+        </div>
+
+        <div class="volunteer-stat-card">
+            <h3 id="unavailableVolunteers">0</h3>
+            <p>Not Available Volunteers</p>
+        </div>
+    </div>
+</section>
+
+<!-- User Registration Section -->
+<section class="register-section" id="register">
+    <h2>Create Your LifeLink Account</h2>
+    <p>Join our community and help people.</p>
+
+    <form id="registerForm">
+        <input
+            type="text"
+            id="registerName"
+            placeholder="Enter your full name"
+            required
+        >
+
+        <input
+            type="email"
+            id="registerEmail"
+            placeholder="Enter your email"
+            required
+        >
+
+        <input
+            type="password"
+            id="registerPassword"
+            placeholder="Create password (minimum 8 characters)"
+            minlength="8"
+            required
+        >
+
+        <button type="submit">Create Account</button>
+
+        <p id="registerMessage" role="status"></p>
+    </form>
+</section>
+
+<!-- User Profile Section -->
+<section class="profile-section" id="profile">
+    <h2>My Profile</h2>
+    <p>View your LifeLink account details.</p>
+
+    <div class="profile-card">
+        <h3>Account Information</h3>
+
+        <p><strong>Name:</strong> <span id="profileName">Loading...</span></p>
+
+        <p><strong>Email:</strong> <span id="profileEmail">Loading...</span></p>
+
+        <p><strong>Role:</strong> <span id="profileRole">Loading...</span></p>
+        <button type="button" onclick="editProfile()">
+    Edit Profile
+</button>
+<button type="button" onclick="showChangePassword()">
+    Change Password
+</button>
+    </div>
+</section>
+
+<!-- Emergency SOS Section -->
+<section class="sos-section" id="emergency-sos">
+
+    <h2>Emergency SOS</h2>
+
+    <p>
+        In an emergency, use the SOS button to create an emergency alert.
+    </p>
+
+    <button
+        type="button"
+        id="sosButton"
+        onclick="sendSOSAlert()">
+        🚨 SEND SOS ALERT
+    </button>
+
+    <p id="sosMessage" role="status">
+        Stay calm. Help is here.
+    </p>
+
+    <div id="sosLocation"></div>
+
+    <button
+    type="button"
+    id="testSmsButton"
+    onclick="testEmergencySMS()">
+    📩 Test Emergency SMS (Simulation Only)
+</button>
+
+<p id="smsTestMessage" role="status"></p>
+
+</section>
+
+<!-- Emergency Contact Section -->
+<section class="emergency-contact-section" id="emergency-contacts">
+
+    <h2>Emergency Contacts</h2>
+    <p>Add and manage your trusted emergency contacts.</p>
+
+    <form id="emergencyContactForm">
+
+        <input
+            type="text"
+            id="contactName"
+            placeholder="Enter contact name"
+            required
+        >
+
+        <input
+            type="tel"
+            id="contactPhone"
+            placeholder="Enter phone number"
+            required
+        >
+
+        <input
+            type="text"
+            id="contactRelationship"
+            placeholder="Relationship (Example: Father, Friend)"
+        >
+
+        <label class="consent-option">
+    <input type="checkbox" id="contactSmsConsent">
+    I have permission from this contact to receive emergency SMS alerts.
+</label>
+
+        <button type="submit">Add Emergency Contact</button>
+
+        <p id="contactMessage" role="status"></p>
+
+    </form>
+
+    <div class="emergency-contact-list">
+        <h3>My Saved Contacts</h3>
+        <div id="emergencyContactsList">
+            No contacts loaded.
+        </div>
+    </div>
+
+</section>
+
+<!-- Change Password Section -->
+<section class="change-password-section" id="change-password">
+    <h2>Change Password</h2>
+
+    <form id="changePasswordForm">
+        <input
+            type="password"
+            id="currentPassword"
+            placeholder="Enter current password"
+            required
+        >
+
+        <input
+            type="password"
+            id="newPassword"
+            placeholder="Enter new password (minimum 8 characters)"
+            minlength="8"
+            required
+        >
+
+        <input
+            type="password"
+            id="confirmNewPassword"
+            placeholder="Confirm new password"
+            minlength="8"
+            required
+        >
+
+        <button type="submit">Update Password</button>
+
+        <p id="passwordMessage" role="status"></p>
+    </form>
+</section>
+
+<!-- Login Section -->
+<section class="login-section" id="login">
+    <h2>Welcome to LifeLink</h2>
+    <p>Login to your account</p>
+
+    <form id="loginForm">
+        <input
+            type="email"
+            id="loginEmail"
+            placeholder="Enter your email"
+            required
+        >
+
+        <input
+            type="password"
+            id="loginPassword"
+            placeholder="Enter your password"
+            required
+        >
+
+        <button type="submit">Login</button>
+        <p>
+    <a href="#forgot-password" onclick="showForgotPassword()">
+        Forgot Password?
+    </a>
+</p>
+
+        <p id="loginMessage" role="status"></p>
+    </form>
+</section>
+
+    <!-- Services -->
+    <section class="services" id="services">
+
+        <h2>How Can We Help You?</h2>
+
+        <p class="section-description">
+            Find the support you need through LifeLink.
+        </p>
+
+        <div class="service-container">
+
+            <div class="service-card">
+                <div class="service-icon">🚨</div>
+                <h3>Emergency Help</h3>
+                <p>Send a request when you need urgent community assistance.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🩸</div>
+                <h3>Blood Donors</h3>
+                <p>Connect with registered blood donors.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🍱</div>
+                <h3>Food Support</h3>
+                <p>Connect people who need food with community helpers.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🏠</div>
+                <h3>Shelter Support</h3>
+                <p>Find community support for temporary shelter.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Forgot Password Section -->
+<section class="forgot-password-section" id="forgot-password">
+    <h2>Forgot Password?</h2>
+    <p>Enter your registered email to receive a password reset code.</p>
+
+    <form id="forgotPasswordForm">
+        <input
+            type="email"
+            id="forgotEmail"
+            placeholder="Enter your registered email"
+            required
+        >
+
+        <input
+    type="text"
+    id="resetOTP"
+    placeholder="Enter 6-digit OTP"
+    maxlength="6"
+    inputmode="numeric"
+>
+
+<input
+    type="password"
+    id="resetNewPassword"
+    placeholder="Enter new password (minimum 8 characters)"
+    minlength="8"
+>
+
+<input
+    type="password"
+    id="resetConfirmPassword"
+    placeholder="Confirm new password"
+    minlength="8"
+>
+
+        <button type="submit">Send Reset Code</button>
+        <button type="button" onclick="resetForgotPassword()">
+    Reset Password
+</button>
+
+        <p id="forgotPasswordMessage" role="status"></p>
+    </form>
+</section>
+
+
+    <!-- About -->
+    <section class="about" id="about">
+
+        <h2>About LifeLink</h2>
+
+        <p>
+            Our mission is to build a connected community where
+            people can support one another during difficult times.
+            A small act of kindness can make a big difference.
+        </p>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+        <h2>❤️ LifeLink</h2>
+        <p>Connecting Hearts. Helping Lives.</p>
+        <p>© 2026 LifeLink. All Rights Reserved.</p>
+    </footer>
+
+    </main>
+</div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
